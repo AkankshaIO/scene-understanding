@@ -4,6 +4,8 @@ A short clip goes in. Gemini reads it and returns a scene report: a headline, a 
 
 The model is not hosted here. The server sends the clip to the Gemini API and throws the local file away after 30 minutes.
 
+![The Scene page, with the clip on the left and the report on the right.](docs/preview.png)
+
 ## Run it
 
 ```bash
@@ -44,16 +46,3 @@ The three clips in `samples/` are Mixkit stock, trimmed and scaled for the demo,
 - Shopping street — People walking in the street in Japan
 
 Replace the files and the entries in `backend/app/catalog.py` if you want different scenes.
-
-## GitHub Pages
-
-GitHub Pages can only serve files. It cannot run this Python server, so **Read the scene** will not work on a Pages URL. The repository is the right place to share the code.
-
-To publish the working demo, use a machine with Python, Node, and ffmpeg:
-
-1. Clone the repo, then follow **Run it**. Set `LOCAL_RTSP=0` in `.env` before the server is reachable from the internet.
-2. Build the page: `cd frontend && npm run build`
-3. Start the server: `.venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000`
-4. Open that port, or put HTTPS in front of it. The built page and `/api` are then the same site.
-
-The Gemini key stays in `.env` on that machine. It is not part of this repository.
